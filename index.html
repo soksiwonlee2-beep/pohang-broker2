@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>포항 공인중개사 찾기 — 동네별 중개사 연락처</title>
+<meta name="description" content="포항 동네를 고르면 공인중개사무소 목록과 사무실·휴대폰 번호를 한 화면에서. 010 번호 우선 정리." />
+<meta name="theme-color" content="#17233a" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="중개사 찾기" />
+<style>
+  :root{
+    --paper:#f5f2ea; --card:#fffdf8; --ink:#17233a; --sub:#6d7484;
+    --line:#e2dbca; --brass:#b58a3c; --brass-soft:#f0e4c8; --green:#2f6d54;
+    --navy:#17233a; --shadow:0 12px 34px rgba(23,35,58,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#12161d; --card:#1b2230; --ink:#f1eee6; --sub:#98a1b0;
+      --line:#2a3342; --brass:#d9b26a; --brass-soft:#2a2418; --green:#6fbf9a;
+      --navy:#0d131c; --shadow:0 12px 34px rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 14px}
+
+  /* ── 히어로 ── */
+  .hero{
+    background:
+      radial-gradient(900px 320px at 20% -60px, rgba(181,138,60,.35), transparent 65%),
+      linear-gradient(160deg,#1d2b45 0%, var(--navy) 55%, #0e1520 100%);
+    color:#f6f2e8;padding:26px 0 34px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-70px;top:-60px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle, rgba(111,191,154,.22), transparent 68%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{
+    font-size:10.5px;font-weight:800;letter-spacing:.01em;padding:6px 10px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(217,178,106,.45);color:#f0e2c4;
+    backdrop-filter:blur(4px);
+  }
+  .badge.hot{background:#b58a3c;border-color:#d9b26a;color:#1a1204}
+  .hero h1{
+    font-family:Jua,system-ui,sans-serif;font-weight:400;
+    font-size:30px;line-height:1.22;letter-spacing:-.6px;margin:16px 0 10px;
+  }
+  .hero h1 em{font-style:normal;color:#e8c98b}
+  .hero p{margin:0;font-size:13.5px;line-height:1.65;color:#c8cfdb;max-width:36em}
+  .stats{display:flex;gap:18px;margin-top:20px;flex-wrap:wrap}
+  .stat b{display:block;font-family:Jua,system-ui,sans-serif;font-size:22px;color:#fff;font-weight:400;line-height:1.1}
+  .stat span{font-size:10.5px;color:#9fa9ba;font-weight:700;letter-spacing:.02em}
+  .cta{
+    display:inline-flex;align-items:center;gap:8px;margin-top:22px;text-decoration:none;
+    background:#f6f2e8;color:#17233a;border-radius:12px;padding:13px 18px;font-size:14px;font-weight:800;
+    box-shadow:0 8px 24px rgba(0,0,0,.28);
+  }
+  .cta:active{transform:scale(.985)}
+
+  /* ── 도구 ── */
+  .tool{padding:22px 0 calc(104px + env(safe-area-inset-bottom))}
+  .toolhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .eyebrow{font-size:10.5px;letter-spacing:.16em;font-weight:700;color:var(--brass);text-transform:uppercase}
+  h2.t{font-family:Jua,system-ui,sans-serif;font-weight:400;font-size:23px;margin:5px 0 0;letter-spacing:-.4px}
+  .stamp{text-align:right;border:1.5px solid var(--brass);border-radius:10px;padding:5px 8px;
+    color:var(--brass);font-size:10.5px;font-weight:700;line-height:1.25}
+  .stamp b{display:block;font-size:16px;color:var(--ink)}
+
+  .addrbtn{
+    width:100%;display:flex;align-items:center;gap:11px;background:var(--card);
+    border:1px solid var(--line);border-radius:15px;padding:12px 14px;font:inherit;color:var(--ink);
+    text-align:left;cursor:pointer;box-shadow:var(--shadow);
+  }
+  .addrbtn .pin{flex:none;width:34px;height:34px;border-radius:11px;background:var(--brass-soft);
+    display:flex;align-items:center;justify-content:center;font-size:16px}
+  .addrbtn .txt{flex:1;min-width:0}
+  .addrbtn .k{font-size:10.5px;color:var(--sub);font-weight:700}
+  .addrbtn .v{font-size:14.5px;font-weight:800;letter-spacing:-.2px;margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .addrbtn .arrow{flex:none;color:var(--sub);font-size:15px}
+
+  .types{display:flex;gap:7px;overflow-x:auto;margin:13px -14px 0;padding:0 14px 3px;min-width:0}
+  .types::-webkit-scrollbar{display:none}
+  .tchip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+    border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;gap:5px;font-family:inherit}
+  .tchip.on{background:var(--green);border-color:var(--green);color:#fff}
+  .tchip small{font-size:10px;opacity:.75;font-weight:700}
+
+  .tools{display:flex;gap:8px;margin-top:12px}
+  .search{flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:0 11px}
+  .search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+    font:inherit;font-size:13.5px;padding:11px 0;outline:none}
+  .search svg{flex:none;opacity:.45}
+  .toggle{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+    border-radius:12px;padding:0 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .toggle.on{background:var(--green);border-color:var(--green);color:#fff}
+
+  .meta{display:flex;align-items:baseline;gap:8px;margin:14px 3px 8px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+  .meta b{color:var(--ink);font-size:13px}
+  .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line)}
+
+  .list{display:flex;flex-direction:column;gap:9px}
+  .agent{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px 13px 12px 15px;overflow:hidden}
+  .agent::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+  .agent.has-mob::before{background:var(--green)}
+  .top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .name{font-size:14.5px;font-weight:800;letter-spacing:-.25px;line-height:1.3;word-break:keep-all}
+  .rep{font-size:11.5px;color:var(--sub);font-weight:600}
+  .tag{margin-left:auto;font-size:10px;font-weight:700;color:var(--brass);
+    background:var(--brass-soft);border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .addr{margin-top:5px;font-size:11.5px;color:var(--sub);line-height:1.45;word-break:keep-all}
+  .calls{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+  .callrow{display:flex;align-items:center;gap:9px}
+  .callrow .lab{flex:none;width:52px;font-size:10.5px;font-weight:700;color:var(--sub)}
+  .callrow a{text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.2px;
+    font-variant-numeric:tabular-nums;border-radius:9px;padding:6px 10px}
+  .callrow a.tel{color:var(--ink);border:1px solid var(--line);font-size:13px;font-weight:700}
+  .callrow a.mob{background:var(--green);color:#fff}
+  .callrow a:active{transform:scale(.97)}
+  .none{font-size:12px;color:var(--sub);opacity:.7;font-weight:600}
+  .note{margin-top:7px;font-size:11px;color:var(--brass);line-height:1.4}
+  .empty{padding:30px 10px;text-align:center;color:var(--sub);font-size:13px;line-height:1.6}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, var(--paper) 72%, transparent);z-index:5}
+  .bar .inner{max-width:680px;margin:0 auto;display:flex;gap:8px}
+  .bar button{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-size:14px;font-weight:800;
+    background:var(--ink);color:var(--paper);cursor:pointer}
+  .bar button:active{transform:scale(.985)}
+
+  .scrim{position:fixed;inset:0;background:rgba(10,14,22,.42);opacity:0;pointer-events:none;
+    transition:opacity .18s;z-index:20}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .picker{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:82vh;background:var(--paper);
+    border-radius:20px 20px 0 0;box-shadow:var(--shadow);transform:translateY(102%);
+    transition:transform .22s ease;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+  .picker.on{transform:translateY(0)}
+  .phead{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .phead .row{display:flex;align-items:center;justify-content:space-between}
+  .phead h3{font-size:15px;margin:0;font-weight:800}
+  .phead .x{border:0;background:transparent;color:var(--sub);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .psearch{margin-top:10px;display:flex;align-items:center;gap:7px;background:var(--card);
+    border:1px solid var(--line);border-radius:11px;padding:0 11px}
+  .psearch input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;
+    font-size:13.5px;padding:10px 0;outline:none}
+  .plist{padding:8px 10px 18px;overflow-y:auto}
+  .pitem{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:0;
+    border-radius:12px;padding:12px 10px;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+  .pitem:active{background:var(--card)}
+  .pitem.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+  .pitem .nm{flex:1;min-width:0;font-size:14px;font-weight:800;letter-spacing:-.2px}
+  .pitem .cnt{font-size:11.5px;font-weight:700;color:var(--brass);background:var(--brass-soft);
+    border-radius:7px;padding:3px 7px}
+  .pitem .ck{color:var(--green);font-weight:800}
+
+  .sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+  .sheet h3{margin:0 0 7px;font-size:12px;color:var(--sub);font-weight:700}
+  .sheet textarea{width:100%;border:0;background:transparent;color:var(--ink);font:inherit;
+    font-size:12.5px;line-height:1.6;resize:none;outline:none;min-height:96px}
+
+  footer{border-top:1px solid var(--line);margin-top:24px;padding:18px 0 40px;font-size:11px;
+    line-height:1.75;color:var(--sub)}
+  footer b{color:var(--ink);font-weight:700}
+
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(12px);
+    bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);
+    font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;opacity:0;
+    pointer-events:none;transition:.18s;z-index:30}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge hot">포항 전 지역</span>
+      <span class="badge">010 휴대폰 우선 정리</span>
+      <span class="badge">사무실·휴대폰 두 번호</span>
+      <span class="badge">무료</span>
+    </div>
+    <h1>포항 공인중개사,<br /><em>동네만 고르면</em> 한 화면에</h1>
+    <p>
+      상가·사무실 임대를 돌릴 때, 아파트 시세를 물어볼 때 — 동네를 고르면 그 동네 개업공인중개사무소의
+      사무실 번호와 휴대폰 번호를 한 번에 볼 수 있습니다. 확인된 번호만 싣고, 휴대폰이 있는 곳을 위에 세웠습니다.
+    </p>
+    <div class="stats">
+      <div class="stat"><b id="s1">0</b><span>등록 사무소</span></div>
+      <div class="stat"><b id="s2">0</b><span>휴대폰 확보</span></div>
+      <div class="stat"><b id="s3">0</b><span>동네</span></div>
+    </div>
+    <a class="cta" href="#finder">목록 열어 보기 ↓</a>
+  </div>
+</section>
+
+<div class="wrap tool" id="finder">
+  <div class="toolhead">
+    <div>
+      <div class="eyebrow">Broker Finder</div>
+      <h2 class="t">중개사 찾기</h2>
+    </div>
+    <div class="stamp">010 확보<b id="stampNum">0</b></div>
+  </div>
+
+  <button class="addrbtn" id="addrBtn">
+    <span class="pin">📍</span>
+    <span class="txt">
+      <span class="k">주소 선택</span>
+      <span class="v" id="addrLabel">불러오는 중…</span>
+    </span>
+    <span class="arrow">▾</span>
+  </button>
+
+  <div class="types" id="types"></div>
+
+  <div class="tools">
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input id="q" type="search" placeholder="사무소명·대표·주소로 찾기" autocomplete="off" />
+    </label>
+    <button class="toggle" id="mobOnly">010만</button>
+  </div>
+
+  <div class="meta">
+    <b id="cnt">0곳</b><span class="dot"></span><span id="sub">불러오는 중…</span>
+  </div>
+
+  <div class="list" id="list"></div>
+</div>
+
+<div class="bar">
+  <div class="inner"><button id="collect">010 번호 모아 보기</button></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="picker" id="picker">
+  <div class="phead">
+    <div class="row"><h3>주소 선택</h3><button class="x" id="pclose">닫기</button></div>
+    <label class="psearch">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input id="pq" type="search" placeholder="동 이름으로 찾기 (예: 양덕동)" autocomplete="off" />
+    </label>
+  </div>
+  <div class="plist" id="plist"></div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <b>출처</b> 한국공인중개사협회 개업공인중개사 검색 · 네이버부동산 매물의 중개사 정보 · 디디하우스 · 당근 · 카카오맵·구글맵 · 자리톡<br />
+    <b>취급 분야</b> 사무소가 실제로 올린 매물로 확인된 곳만 표시했고, 확인되지 않은 사무소는 유형을 가리지 않고 함께 나옵니다(카드에 '취급 미확인' 표시).<br />
+    <b>안내</b> 수집 시점 기준이며 번호는 바뀔 수 있습니다. 본 목록은 정보 제공용으로, 어떤 사무소에도 대신 연락하지 않았습니다.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+const TYPES = [
+  { key: "all", label: "전체" },
+  { key: "주택", label: "주택" },
+  { key: "상가", label: "상가" },
+  { key: "사무실", label: "사무실" },
+  { key: "토지", label: "토지" },
+  { key: "경매", label: "경매" }
+];
+const state = { regions: [], current: null, agents: [], q: "", type: "all", mobOnly: false, pq: "" };
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const digits = (s) => String(s || "").replace(/[^0-9]/g, "");
+const typesOf = (a) => Array.isArray(a.types) ? a.types : [];
+
+let toastTimer;
+function toast(msg){
+  const t = el("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 1600);
+}
+
+function matchedByType(a){
+  if (state.type === "all") return true;
+  const ts = typesOf(a);
+  if (!ts.length) return true;
+  return ts.includes(state.type);
+}
+function visible(){
+  const q = state.q.trim().toLowerCase();
+  let rows = state.agents.filter((a) => {
+    if (state.mobOnly && !a.mobile) return false;
+    if (!matchedByType(a)) return false;
+    if (!q) return true;
+    return [a.name, a.rep, a.addr, a.mobile, a.tel, a.group, typesOf(a).join(" ")]
+      .join(" ").toLowerCase().includes(q);
+  });
+  if (state.type !== "all"){
+    rows = rows.slice().sort((x, y) => (typesOf(x).includes(state.type) ? 0 : 1) - (typesOf(y).includes(state.type) ? 0 : 1));
+  }
+  return rows;
+}
+function renderTypes(){
+  el("types").innerHTML = TYPES.map((t) => {
+    const n = t.key === "all" ? state.agents.length
+      : state.agents.filter((a) => typesOf(a).includes(t.key)).length;
+    return `<button class="tchip ${state.type === t.key ? "on" : ""}" data-t="${esc(t.key)}">${esc(t.label)}${n ? `<small>${n}</small>` : ""}</button>`;
+  }).join("");
+  el("types").querySelectorAll("[data-t]").forEach((b) => {
+    b.addEventListener("click", () => { state.type = b.dataset.t; renderTypes(); renderList(); });
+  });
+}
+function renderAddr(){
+  const r = state.regions.find((x) => x.key === state.current);
+  el("addrLabel").textContent = r ? r.label + " · " + r.count + "곳" : "지역을 골라 주세요";
+}
+function renderPicker(){
+  const q = state.pq.trim().toLowerCase();
+  const rows = state.regions.filter((r) => !q || (r.label + " " + (r.sub || "")).toLowerCase().includes(q));
+  if (!rows.length){ el("plist").innerHTML = `<div class="empty">아직 담아 둔 동네가 없어요.</div>`; return; }
+  el("plist").innerHTML = rows.map((r) => `
+    <button class="pitem ${r.key === state.current ? "on" : ""}" data-key="${esc(r.key)}">
+      <span class="nm">${esc(r.label)}<br /><span style="font-size:11px;color:var(--sub);font-weight:600">${esc(r.sub || "")}</span></span>
+      <span class="cnt">${r.count}곳</span>${r.key === state.current ? `<span class="ck">✓</span>` : ""}
+    </button>`).join("");
+  el("plist").querySelectorAll("[data-key]").forEach((b) => {
+    b.addEventListener("click", () => { closePicker(); selectRegion(b.dataset.key); });
+  });
+}
+function openPicker(){ renderPicker(); el("scrim").classList.add("on"); el("picker").classList.add("on"); }
+function closePicker(){ el("scrim").classList.remove("on"); el("picker").classList.remove("on"); }
+
+function renderList(){
+  const rows = visible();
+  el("cnt").textContent = rows.length + "곳";
+  el("sub").textContent = "010 " + rows.filter((a) => a.mobile).length + "곳 · 사무실 번호 "
+    + rows.filter((a) => a.tel).length + "곳";
+  el("stampNum").textContent = state.agents.filter((a) => a.mobile).length;
+  if (!rows.length){
+    el("list").innerHTML = `<div class="empty">조건에 맞는 사무소가 없어요.<br>검색어를 지우거나 필터를 풀어 보세요.</div>`;
+    return;
+  }
+  el("list").innerHTML = rows.map((a) => {
+    const telRow = a.tel
+      ? `<div class="callrow"><span class="lab">사무실</span><a class="tel" href="tel:${esc(digits(a.tel))}">${esc(a.tel)}</a></div>`
+      : `<div class="callrow"><span class="lab">사무실</span><span class="none">미확인</span></div>`;
+    const mobRow = a.mobile
+      ? `<div class="callrow"><span class="lab">휴대폰</span><a class="mob" href="tel:${esc(digits(a.mobile))}">${esc(a.mobile)}</a></div>`
+      : `<div class="callrow"><span class="lab">휴대폰</span><span class="none">미확인</span></div>`;
+    const tag = state.type !== "all" && !typesOf(a).length ? `<span class="tag">취급 미확인</span>` : "";
+    return `
+      <div class="agent ${a.mobile ? "has-mob" : ""}">
+        <div class="top">
+          <span class="name">${esc(a.name)}</span>
+          ${a.rep ? `<span class="rep">${esc(a.rep)}</span>` : ""}${tag}
+        </div>
+        ${a.addr ? `<div class="addr">${esc(a.addr)}</div>` : ""}
+        <div class="calls">${telRow}${mobRow}</div>
+        ${a.note ? `<div class="note">${esc(a.note)}</div>` : ""}
+      </div>`;
+  }).join("");
+}
+function selectRegion(key){
+  state.current = key;
+  const r = state.regions.find((x) => x.key === key);
+  state.agents = (r && r.agents) ? r.agents : [];
+  el("q").value = ""; state.q = "";
+  state.type = "all"; state.mobOnly = false; el("mobOnly").classList.remove("on");
+  renderAddr(); renderTypes(); renderList();
+}
+function boot(){
+  const data = window.DATA || { regions: [] };
+  state.regions = (data.regions || []).map((r) => ({ ...r, count: (r.agents || []).length }));
+  state.current = state.regions[0] ? state.regions[0].key : null;
+  const all = state.regions.reduce((n, r) => n + (r.agents || []).length, 0);
+  const mobs = state.regions.reduce((n, r) => n + (r.agents || []).filter((a) => a.mobile).length, 0);
+  el("s1").textContent = all.toLocaleString();
+  el("s2").textContent = mobs.toLocaleString();
+  el("s3").textContent = state.regions.length + "개";
+  selectRegion(state.current);
+}
+
+el("addrBtn").addEventListener("click", openPicker);
+el("scrim").addEventListener("click", closePicker);
+el("pclose").addEventListener("click", closePicker);
+el("pq").addEventListener("input", (e) => { state.pq = e.target.value; renderPicker(); });
+el("q").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
+el("mobOnly").addEventListener("click", () => {
+  state.mobOnly = !state.mobOnly;
+  el("mobOnly").classList.toggle("on", state.mobOnly);
+  renderList();
+});
+el("collect").addEventListener("click", () => {
+  const nums = visible().filter((a) => a.mobile).map((a) => a.mobile);
+  if (!nums.length){ toast("010 번호가 없어요"); return; }
+  const old = el("sheet"); if (old) old.remove();
+  const sheet = document.createElement("div");
+  sheet.id = "sheet"; sheet.className = "sheet";
+  sheet.innerHTML = `<h3>010 번호 ${nums.length}개 · 길게 눌러 복사하세요</h3>`;
+  const ta = document.createElement("textarea");
+  ta.readOnly = true; ta.rows = 5; ta.value = nums.join(",");
+  sheet.appendChild(ta);
+  el("list").parentNode.insertBefore(sheet, el("list"));
+  ta.focus();
+});
+
+boot();
+</script>
+</body>
+</html>

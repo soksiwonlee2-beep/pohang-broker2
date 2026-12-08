@@ -1,0 +1,15 @@
+{
+  "name": "포항 공인중개사 찾기",
+  "short_name": "중개사 찾기",
+  "description": "동네를 고르면 공인중개사무소 사무실·휴대폰 번호를 한 화면에서",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ea",
+  "theme_color": "#17233a",
+  "lang": "ko",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
